@@ -834,10 +834,45 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             const guestbookRef = database.ref('guestbook');
-            
+
+            // =========================================
+            // 9b. ANALYTICS: TOTAL VISITS & LIVE PRESENCE
+            // =========================================
+            const totalVisitsRef = database.ref('analytics/totalVisits');
+            try {
+                if (!sessionStorage.getItem('cv1nkus_visit_counted')) {
+                    totalVisitsRef.transaction((current) => (current || 0) + 1)
+                        .then((result) => {
+                            if (result.committed) {
+                                sessionStorage.setItem('cv1nkus_visit_counted', '1');
+                            }
+                        })
+                        .catch((err) => console.warn('Visit count skipped:', err));
+                }
+            } catch (e) {
+                console.warn('sessionStorage unavailable for visit count:', e);
+            }
+
+            let sessionId = '';
+            try {
+                sessionId = sessionStorage.getItem('cv1nkus_session_id');
+                if (!sessionId) {
+                    sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+                    sessionStorage.setItem('cv1nkus_session_id', sessionId);
+                }
+            } catch (e) {
+                sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+            }
+            const onlineSessionRef = database.ref('analytics/online/' + sessionId);
+
             database.ref(".info/connected").on("value", (snap) => {
                 if (snap.val() === true) {
                     console.log("Firebase Connection Status: Connected");
+                    onlineSessionRef.onDisconnect().remove().then(() => {
+                        onlineSessionRef.set({
+                            connectedAt: firebase.database.ServerValue.TIMESTAMP
+                        });
+                    }).catch((err) => console.warn('Presence setup failed:', err));
                 } else {
                     console.warn("Firebase Connection Status: Disconnected");
                 }

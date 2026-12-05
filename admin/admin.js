@@ -115,6 +115,7 @@ let firebaseDb = null;
 let firebaseConfigRef = null;
 let firebaseAuth = null;
 let currentUser = null;
+let analyticsListenersBound = false;
 
 // ========================================================
 // 2. FIREBASE INITIALIZATION & AUTH STATE
@@ -187,11 +188,40 @@ function onUserLoggedIn(user) {
 
     // Load CMS data
     loadConfigFromStorage();
+
+    // Bind Real-time Visitor Analytics (Total Visits & Live Online)
+    bindRealtimeAnalytics();
+}
+
+function bindRealtimeAnalytics() {
+    if (!firebaseDb || analyticsListenersBound) return;
+    analyticsListenersBound = true;
+
+    firebaseDb.ref('analytics/totalVisits').on('value', (snap) => {
+        const el = document.getElementById('admin-total-visits');
+        if (el) {
+            const total = Number(snap.val()) || 0;
+            el.textContent = total.toLocaleString('id-ID');
+        }
+    });
+
+    firebaseDb.ref('analytics/online').on('value', (snap) => {
+        const el = document.getElementById('admin-online-count');
+        if (el) {
+            const online = snap.numChildren ? snap.numChildren() : 0;
+            el.textContent = online.toLocaleString('id-ID');
+        }
+    });
 }
 
 function onUserLoggedOut() {
     document.getElementById('admin-dashboard').classList.add('hidden');
     document.getElementById('login-overlay').classList.remove('hidden');
+    if (firebaseDb && analyticsListenersBound) {
+        firebaseDb.ref('analytics/totalVisits').off();
+        firebaseDb.ref('analytics/online').off();
+        analyticsListenersBound = false;
+    }
 }
 
 function hideLoadingScreen() {

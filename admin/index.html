@@ -279,6 +279,39 @@
 
             <main class="flex-1 p-4 sm:p-8 overflow-y-auto custom-scrollbar">
 
+                <!-- REAL-TIME VISITOR ANALYTICS TILES -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between gap-4 border border-white/10">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Kunjungan</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/25 font-mono">RTDB</span>
+                            </div>
+                            <div id="admin-total-visits" class="text-3xl font-extrabold font-heading text-white tabular-nums">—</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Rekap kunjungan unik per sesi</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary flex-shrink-0">
+                            <i class="fas fa-eye text-lg"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between gap-4 border border-white/10">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sedang Online</span>
+                                <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 font-mono">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                                </span>
+                            </div>
+                            <div id="admin-online-count" class="text-3xl font-extrabold font-heading text-white tabular-nums">—</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Pengunjung aktif saat ini</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                            <i class="fas fa-signal text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- TAB 1: NARASI & TEKS -->
                 <div id="tab-narrative" class="tab-content space-y-8">
                     <div>
