@@ -83,22 +83,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 0.5. ADVANCED FEATURES (THEME, CONFETTI, TERMINAL)
     // =========================================
-    // Theme Toggle
+    // Theme Toggle (Bright Arctic Mint <-> Deep Teal Dark Mode)
     const themeToggle = document.getElementById('theme-toggle');
     if (themeToggle) {
-        // Check local storage for theme
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light-mode');
-            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        if (localStorage.getItem('theme') === 'dark-mint') {
+            document.body.classList.add('dark-mint');
+            themeToggle.innerHTML = '<i class="fas fa-sun text-sm"></i>';
+        } else {
+            themeToggle.innerHTML = '<i class="fas fa-moon text-sm"></i>';
         }
         themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            if (document.body.classList.contains('light-mode')) {
-                localStorage.setItem('theme', 'light');
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            document.body.classList.toggle('dark-mint');
+            if (document.body.classList.contains('dark-mint')) {
+                localStorage.setItem('theme', 'dark-mint');
+                themeToggle.innerHTML = '<i class="fas fa-sun text-sm"></i>';
             } else {
-                localStorage.setItem('theme', 'dark');
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'mint');
+                themeToggle.innerHTML = '<i class="fas fa-moon text-sm"></i>';
             }
         });
     }
@@ -110,39 +111,45 @@ document.addEventListener('DOMContentLoaded', () => {
     if (terminalInput && terminalOutput) {
         const commands = {
             'help': 'Available commands: <br>- <span class="text-accent">whoami</span>: View my profile summary<br>- <span class="text-accent">skills</span>: List my core technical skills<br>- <span class="text-accent">contact</span>: Get my contact info<br>- <span class="text-accent">clear</span>: Clear terminal screen',
-            'whoami': 'I am Indra Nurul Kusuma, a passionate Developer and Energy Data Analyst specializing in modern web tech and data efficiency.',
-            'skills': 'Frontend: React, Tailwind, Three.js, HTML/CSS. <br>Backend: Node.js, Python, Firebase.<br>Data: Excel, Analytics tools.',
-            'contact': 'Email: email@anda.com<br>LinkedIn: /in/indra-nk<br>GitHub: /1nkuss',
+            'whoami': 'I am Indra Nurul Kusuma, an Energy Data Analyst at PT Pratama Abadi Industri (IR) & Fullstack Developer.',
+            'skills': 'Frontend: React, Next.js, Tailwind, GSAP, HTML/CSS. <br>Backend: Laravel, Golang, MySQL, Firebase, Docker.<br>Data: Excel, ENPI & SEU Modeling, Data Visualization.',
+            'contact': 'Email: indra1nkuss@gmail.com<br>LinkedIn: /in/indra-nurul-kusuma-0143773ba<br>GitHub: github.com/indra1nkuss',
             'clear': ''
+        };
+
+        const runTerminalCommand = (rawVal) => {
+            const val = rawVal.trim().toLowerCase();
+            if (!val) return;
+            const cmdDiv = document.createElement('div');
+            cmdDiv.innerHTML = `<span class="text-orange-400">$&gt;</span> <span class="text-white">${val}</span>`;
+            terminalOutput.appendChild(cmdDiv);
+
+            const resDiv = document.createElement('div');
+            resDiv.className = 'text-slate-300 mb-4 mt-1';
+
+            if (val === 'clear') {
+                terminalOutput.innerHTML = '<div class="text-orange-400 mb-2">Welcome to 1nkuss Interactive CLI v1.0.0</div><div class="text-slate-300 mb-4">Type <span class="text-accent font-bold">\'help\'</span> to see available commands.</div>';
+            } else if (commands[val]) {
+                resDiv.innerHTML = commands[val];
+                terminalOutput.appendChild(resDiv);
+            } else {
+                resDiv.innerHTML = `Command not found: ${val}. Type 'help' to see available commands.`;
+                terminalOutput.appendChild(resDiv);
+            }
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
         };
 
         terminalInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
-                const val = this.value.trim().toLowerCase();
-                if (val) {
-                    // Print command
-                    const cmdDiv = document.createElement('div');
-                    cmdDiv.innerHTML = `<span class="text-green-400">$&gt;</span> <span class="text-white">${val}</span>`;
-                    terminalOutput.appendChild(cmdDiv);
-                    
-                    // Process command
-                    const resDiv = document.createElement('div');
-                    resDiv.className = 'text-slate-300 mb-4 mt-1';
-                    
-                    if (val === 'clear') {
-                        terminalOutput.innerHTML = '<div class="text-green-400 mb-2">Welcome to 1nkuss Interactive CLI v1.0.0</div><div class="text-slate-300 mb-4">Type <span class="text-accent font-bold">\'help\'</span> to see available commands.</div>';
-                    } else if (commands[val]) {
-                        resDiv.innerHTML = commands[val];
-                        terminalOutput.appendChild(resDiv);
-                    } else {
-                        resDiv.innerHTML = `Command not found: ${val}. Type 'help' to see available commands.`;
-                        terminalOutput.appendChild(resDiv);
-                    }
-                    
-                    terminalOutput.scrollTop = terminalOutput.scrollHeight;
-                }
+                runTerminalCommand(this.value);
                 this.value = '';
             }
+        });
+
+        document.querySelectorAll('.terminal-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                runTerminalCommand(chip.getAttribute('data-cmd') || '');
+            });
         });
     }
     // =========================================
@@ -170,9 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!cfg) return;
 
         // 1. Theme & Colors
-        if (cfg.theme) {
-            const p = cfg.theme.primaryColor || '#6366f1';
-            const a = cfg.theme.accentColor || '#06b6d4';
+        if (cfg.theme && cfg.theme.primaryColor && !['#6366f1','#8b5cf6','#f97316'].includes(cfg.theme.primaryColor.toLowerCase())) {
+            const p = cfg.theme.primaryColor || '#FF8552';
+            const a = cfg.theme.accentColor || '#8CBDB1';
             let styleEl = document.getElementById('dynamic-theme-css');
             if (!styleEl) {
                 styleEl = document.createElement('style');
@@ -436,17 +443,19 @@ document.addEventListener('DOMContentLoaded', () => {
                      data-image="${p.image}"
                      data-link="${escapeHtml(safeLink)}"
                      onclick="openModal(this)">
-                    <div class="aspect-[16/10] overflow-hidden relative">
-                        <img src="${p.image}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-primary/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                            <span class="bg-primary text-white px-6 py-2 rounded-full font-bold shadow-lg flex items-center gap-2">
-                                <span>Lihat Detail</span> <i class="fas fa-arrow-right text-xs"></i>
-                            </span>
+                    <div class="p-3.5 pb-0">
+                        <div class="aspect-[16/10] overflow-hidden relative rounded-xl border border-[#173B3F]/10 shadow-sm">
+                            <img src="${p.image}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-[#173B3F]/30 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                                <span class="bg-primary text-white px-5 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+                                    <span>Lihat Detail</span> <i class="fas fa-arrow-right text-xs"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition">${escapeHtml(p.title)}</h3>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed line-clamp-2">${escapeHtml(p.desc)}</p>
+                    <div class="p-7 pt-5">
+                        <h3 class="text-2xl font-bold text-[#173B3F] mb-3 group-hover:text-primary transition">${escapeHtml(p.title)}</h3>
+                        <p class="text-[#3A5A5E] text-sm mb-6 leading-relaxed line-clamp-2">${escapeHtml(p.desc)}</p>
                         <div class="flex gap-2 flex-wrap">
                             ${techBadges}
                         </div>
@@ -499,7 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
         grid.innerHTML = list.map(cert => {
             const hasLink = cert.credentialUrl && cert.credentialUrl !== '#' && cert.credentialUrl.trim() !== '';
             const linkHtml = hasLink ? `
-                <a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-accent hover:text-white transition flex items-center gap-1.5 font-semibold group/link">
+                <a href="${escapeHtml(cert.credentialUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:text-[#173B3F] transition flex items-center gap-1.5 font-semibold group/link">
                     <span>Verifikasi</span> <i class="fas fa-arrow-up-right-from-square text-[10px] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"></i>
                 </a>
             ` : '';
@@ -516,9 +525,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${visualIcon}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h3 class="text-white font-bold text-lg sm:text-xl mb-1 line-clamp-1 group-hover:text-primary transition">${escapeHtml(cert.title)}</h3>
-                        <p class="text-slate-400 text-sm mb-2 line-clamp-1">${escapeHtml(cert.issuer || '-')}</p>
-                        <div class="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-white/5">
+                        <h3 class="text-[#173B3F] font-bold text-lg sm:text-xl mb-1 line-clamp-1 group-hover:text-primary transition">${escapeHtml(cert.title)}</h3>
+                        <p class="text-[#3A5A5E] text-sm mb-2 line-clamp-1">${escapeHtml(cert.issuer || '-')}</p>
+                        <div class="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-[#173B3F]/10">
                             <p class="text-[10px] font-bold uppercase tracking-widest text-primary">Issued: ${escapeHtml(cert.issueDate || '-')}</p>
                             ${linkHtml}
                         </div>
@@ -620,12 +629,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Reset button states
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('active', 'bg-primary/20', 'text-white', 'border-primary');
-                    b.classList.add('text-slate-400', 'border-white/10');
+                    b.classList.remove('active', 'bg-primary', 'bg-primary/20', 'text-white', 'border-primary');
+                    b.classList.add('text-[#3A5A5E]', 'border-[#173B3F]/15');
                 });
                 
-                newBtn.classList.remove('text-slate-400', 'border-white/10');
-                newBtn.classList.add('active', 'bg-primary/20', 'text-white', 'border-primary');
+                newBtn.classList.remove('text-[#3A5A5E]', 'border-[#173B3F]/15');
+                newBtn.classList.add('active', 'bg-primary', 'text-white', 'border-primary');
 
                 const filterValue = newBtn.getAttribute('data-filter');
                 document.querySelectorAll('.project-card').forEach(card => {
@@ -740,49 +749,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Custom cursor removed — native system cursor active everywhere
 
-    // 3D Tilt Effect
-    const tiltElements = document.querySelectorAll('.tilt-element, .project-card, .skill-card');
-    tiltElements.forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const tiltX = ((x - centerX) / centerX) * 10;
-            const tiltY = ((centerY - y) / centerY) * 10;
-            
-            el.style.transform = `perspective(1000px) rotateX(${tiltY}deg) rotateY(${tiltX}deg) scale3d(1.02, 1.02, 1.02)`;
-            el.style.transition = 'none';
+    // 3D Tilt Effect (GSAP-powered so it never overwrites scroll parallax Y)
+    if (typeof gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let activeTiltCard = null;
+        document.addEventListener('mousemove', (e) => {
+            const card = e.target.closest('.tilt-element, .project-card');
+            if (activeTiltCard && activeTiltCard !== card) {
+                gsap.to(activeTiltCard, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.45, ease: 'power2.out' });
+                activeTiltCard = null;
+            }
+            if (!card) return;
+            activeTiltCard = card;
+            const rect = card.getBoundingClientRect();
+            const tiltY = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 7;
+            const tiltX = ((rect.height / 2 - (e.clientY - rect.top)) / (rect.height / 2)) * 7;
+            gsap.to(card, {
+                transformPerspective: 1000,
+                rotationX: tiltX,
+                rotationY: tiltY,
+                scale: 1.015,
+                duration: 0.35,
+                ease: 'power2.out'
+            });
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+            if (activeTiltCard) {
+                gsap.to(activeTiltCard, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.45, ease: 'power2.out' });
+                activeTiltCard = null;
+            }
         });
-        
-        el.addEventListener('mouseleave', () => {
-            el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-            el.style.transition = 'transform 0.5s ease';
-        });
-    });
+    }
 
     // =========================================
-    // 4. THREE.JS 3D ROBOT HEAD (Removed - Replaced with model-viewer in HTML)
+    // 5. MAGNETIC CURSOR EFFECT (GSAP Smooth)
     // =========================================
-
-    // =========================================
-    // 5. MAGNETIC EFFECT
-    // =========================================
-    const magneticElements = document.querySelectorAll('.magnetic');
-    magneticElements.forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    if (typeof gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const magneticTargets = document.querySelectorAll('.magnetic, .nav-download-btn, .social-link');
+        magneticTargets.forEach(el => {
+            const xTo = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' });
+            const yTo = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' });
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) * 0.32;
+                const y = (e.clientY - rect.top - rect.height / 2) * 0.32;
+                xTo(x);
+                yTo(y);
+            });
+            el.addEventListener('mouseleave', () => {
+                xTo(0);
+                yTo(0);
+            });
         });
-        el.addEventListener('mouseleave', () => {
-            el.style.transform = `translate(0px, 0px)`;
-        });
-    });
+    }
 
     // =========================================
     // 9. GUESTBOOK (FIREBASE)
@@ -848,10 +867,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             guestbookRef.on('child_added', (snapshot) => {
+                const emptyEl = document.getElementById('guestbook-empty');
+                if (emptyEl) emptyEl.remove();
                 const data = snapshot.val();
                 const initials = data.name ? data.name.charAt(0).toUpperCase() : '?';
                 const messageElement = document.createElement('div');
-                messageElement.className = 'p-6 glass rounded-2xl border border-white/10 mb-4 comment-card animate-fade-in';
+                messageElement.className = 'p-5 rounded-2xl bg-white/75 backdrop-blur-md border border-[#173B3F]/10 mb-4 shadow-sm comment-card animate-fade-in';
                 messageElement.innerHTML = `
                     <div class="flex gap-4">
                         <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30 flex-shrink-0">
@@ -859,12 +880,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div class="flex-1">
                             <div class="flex justify-between items-center mb-1">
-                                <h4 class="text-white font-bold text-base">${data.name}</h4>
+                                <h4 class="text-[#173B3F] font-bold text-base">${data.name}</h4>
                                 <span class="text-[10px] text-slate-500 uppercase tracking-widest">
                                     ${new Date(data.timestamp).toLocaleDateString()}
                                 </span>
                             </div>
-                            <p class="text-slate-400 text-sm leading-relaxed">${data.message}</p>
+                            <p class="text-[#3A5A5E] text-sm leading-relaxed">${data.message}</p>
                         </div>
                     </div>
                 `;
@@ -922,8 +943,8 @@ document.addEventListener('DOMContentLoaded', () => {
                .from(".mesh-bg", { scale: 0.95, opacity: 0, duration: 0.8, ease: "power3.out" })
                .from("#logo-glow", { scale: 0, opacity: 0, duration: 1, ease: "power2.out" }, "-=0.3")
                .from("#logo-svg .st-a, #logo-svg .st-b", { scaleY: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.7, stagger: 0.1, ease: "power3.out" }, "-=0.6")
-               .from("#logo-svg .p-tl, #logo-svg .p-br", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "back.out(1.8)" }, "-=0.4")
-               .from("#logo-svg .p-tr, #logo-svg .p-bl", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "back.out(1.8)" }, "-=0.4")
+               .from("#logo-svg .p-tl, #logo-svg .p-br", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.4")
+               .from("#logo-svg .p-tr, #logo-svg .p-bl", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.4")
                .from("#logo-wordmark", { x: -25, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.4")
                .from("#hero-visual .hero-brand > *:not(#gsap-logo)", { y: 25, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.3")
                .from("#home .hero-heading", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.5")
@@ -931,9 +952,13 @@ document.addEventListener('DOMContentLoaded', () => {
                .from("#home .social-link", { y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }, "-=0.3")
                .from("#home .btn-primary, #home .btn-download", { y: 20, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, "-=0.2");
 
-        // Subtle idle floating on the geometric mark and glow
-        gsap.to("#logo-svg", { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        gsap.to("#logo-glow", { scale: 1.1, opacity: 0.9, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        // Subtle idle floating on the geometric mark & abstract hero prisms
+        gsap.to("#logo-svg", { y: -5, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to("#logo-glow", { scale: 1.06, opacity: 0.65, duration: 3.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".hero-orb-1", { y: -12, rotation: 22, duration: 4.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".hero-orb-2", { y: 10, rotation: -12, duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".hero-orb-3", { y: -8, rotation: 18, duration: 4.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".spatial-sphere-1", { y: -14, duration: 4.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
     }
 
     // =========================================
@@ -960,17 +985,300 @@ document.addEventListener('DOMContentLoaded', () => {
             );
         });
 
-        // Subtle parallax on hero visual
-        const heroVisual = document.getElementById('hero-visual');
-        if (heroVisual && window.innerWidth >= 768) {
-            gsap.to('#hero-brand-container', {
-                y: -60,
-                ease: "none",
+        // =========================================
+        // 12c. PARALLAX ANIMATION, SPATIAL 3D & GLASS SHEEN
+        // =========================================
+        const prefersReducedParallax = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedParallax) {
+            // 1. Multi-layer Background & Spatial 3D Objects Parallax (Strong, Smooth)
+            gsap.to('.aurora-bg', {
+                yPercent: 18,
+                xPercent: -6,
+                ease: 'none',
                 scrollTrigger: {
-                    trigger: '#home',
-                    start: "top top",
-                    end: "bottom top",
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
                     scrub: 1.2
+                }
+            });
+
+            if (document.querySelector('.spatial-prism-1')) {
+                gsap.to('.spatial-prism-1', {
+                    y: -260,
+                    rotationZ: 48,
+                    ease: 'none',
+                    scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.3 }
+                });
+            }
+            if (document.querySelector('.spatial-sphere-1')) {
+                gsap.to('.spatial-sphere-1', {
+                    y: -210,
+                    x: -36,
+                    ease: 'none',
+                    scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.1 }
+                });
+            }
+            if (document.querySelector('.spatial-prism-2')) {
+                gsap.to('.spatial-prism-2', {
+                    y: 230,
+                    rotationZ: -44,
+                    ease: 'none',
+                    scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 }
+                });
+            }
+
+            const orbDepths = [
+                { selector: '.bokeh-bg .orb-1', y: -360 },
+                { selector: '.bokeh-bg .orb-2', y: 380 },
+                { selector: '.bokeh-bg .orb-3', y: -420 },
+                { selector: '.bokeh-bg .orb-4', y: 310 },
+                { selector: '.bokeh-bg .orb-5', y: -280 }
+            ];
+            orbDepths.forEach(({ selector, y }) => {
+                const el = document.querySelector(selector);
+                if (el) {
+                    gsap.to(el, {
+                        y,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: 'body',
+                            start: 'top top',
+                            end: 'bottom bottom',
+                            scrub: 1.4
+                        }
+                    });
+                }
+            });
+
+            // Desktop-only Rich Depth Parallax, Mouse Parallax & Glass Sheen
+            const parallaxMM = gsap.matchMedia();
+            parallaxMM.add('(min-width: 768px)', () => {
+                // Interactive Glass Sheen on Hover (pointer light reflection)
+                document.addEventListener('mousemove', (e) => {
+                    const card = e.target.closest('.glass-card, .project-card');
+                    if (!card) return;
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                }, { passive: true });
+
+                // Hero Multi-Depth Scroll Parallax
+                const heroVisual = document.getElementById('hero-visual');
+                if (heroVisual) {
+                    gsap.to('#hero-brand-container', {
+                        y: -125,
+                        scale: 0.95,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#home',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: 1
+                        }
+                    });
+
+                    gsap.to('#home .hero-grid', {
+                        y: 95,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#home',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: 1.2
+                        }
+                    });
+
+                    gsap.to('#home .hero-orb-1', {
+                        y: -190, x: -45, rotation: 35, ease: 'none',
+                        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 0.9 }
+                    });
+                    gsap.to('#home .hero-orb-2', {
+                        y: -230, x: 55, ease: 'none',
+                        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 1.2 }
+                    });
+                    gsap.to('#home .hero-orb-3', {
+                        y: 120, x: -35, rotation: -35, ease: 'none',
+                        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: 1.1 }
+                    });
+
+                    gsap.to('#home .hero-heading, #hero-subtitle', {
+                        y: -50,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#home',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: 1.1
+                        }
+                    });
+
+                    // Hero Interactive Mouse Parallax & 3D Tilt
+                    const homeSection = document.getElementById('home');
+                    const brandEl = document.getElementById('hero-brand-container');
+                    if (homeSection && brandEl) {
+                        const xBrand = gsap.quickTo(brandEl, 'x', { duration: 0.55, ease: 'power2.out' });
+                        const rotYBrand = gsap.quickTo(brandEl, 'rotationY', { duration: 0.55, ease: 'power2.out' });
+                        gsap.set(brandEl, { transformPerspective: 1000 });
+                        const rotXBrand = gsap.quickTo(brandEl, 'rotationX', { duration: 0.55, ease: 'power2.out' });
+
+                        homeSection.addEventListener('mousemove', (e) => {
+                            const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+                            const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+                            xBrand(nx * 20);
+                            rotYBrand(nx * 8);
+                            rotXBrand(-ny * 8);
+                        });
+
+                        homeSection.addEventListener('mouseleave', () => {
+                            xBrand(0);
+                            rotYBrand(0);
+                            rotXBrand(0);
+                        });
+                    }
+                }
+
+                // About Section Depth Parallax (Card + Floating Vision Badge)
+                const aboutSec = document.getElementById('about');
+                if (aboutSec) {
+                    gsap.fromTo('#tilt-card',
+                        { y: 75 },
+                        {
+                            y: -75,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#about',
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: 1.1
+                            }
+                        }
+                    );
+
+                    gsap.fromTo('#vision-badge',
+                        { y: 45 },
+                        {
+                            y: -24,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#about',
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: 0.9
+                            }
+                        }
+                    );
+
+                    gsap.fromTo('#profile-img',
+                        { scale: 1.1 },
+                        {
+                            scale: 1.0,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#about',
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: 1.3
+                            }
+                        }
+                    );
+                }
+
+                // Skills Marquee Skew/Shift on Scroll
+                const marqueeCont = document.querySelector('#skills .marquee-container');
+                if (marqueeCont) {
+                    gsap.fromTo(marqueeCont,
+                        { x: 40 },
+                        {
+                            x: -40,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#skills',
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: 1.2
+                            }
+                        }
+                    );
+                }
+
+                // Tech Stack Dual-Column Staggered Parallax
+                const techCols = document.querySelectorAll('#tech-stack .grid > div');
+                if (techCols.length >= 2) {
+                    gsap.fromTo(techCols[0],
+                        { y: 25 },
+                        {
+                            y: -20,
+                            ease: 'none',
+                            scrollTrigger: { trigger: '#tech-stack', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+                        }
+                    );
+                    gsap.fromTo(techCols[1],
+                        { y: 50 },
+                        {
+                            y: -30,
+                            ease: 'none',
+                            scrollTrigger: { trigger: '#tech-stack', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+                        }
+                    );
+                }
+
+                // Terminal Depth Scale-In
+                const terminalBox = document.querySelector('#terminal-section .max-w-2xl');
+                if (terminalBox) {
+                    gsap.fromTo(terminalBox,
+                        { y: 40, scale: 0.94 },
+                        {
+                            y: 0,
+                            scale: 1,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#terminal-section',
+                                start: 'top 90%',
+                                end: 'center center',
+                                scrub: 1
+                            }
+                        }
+                    );
+                }
+
+                // Certificates Staggered Vertical Parallax
+                const certCards = document.querySelectorAll('#certificates-grid > div');
+                certCards.forEach((card, idx) => {
+                    gsap.fromTo(card,
+                        { y: idx % 2 === 0 ? 30 : 55 },
+                        {
+                            y: idx % 2 === 0 ? -15 : -25,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: '#certificates',
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: 1.2
+                            }
+                        }
+                    );
+                });
+
+                // Contact Dual-Column Parallax
+                const contactCols = document.querySelectorAll('#contact .grid > div');
+                if (contactCols.length >= 2) {
+                    gsap.fromTo(contactCols[0],
+                        { y: 30 },
+                        {
+                            y: -20,
+                            ease: 'none',
+                            scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+                        }
+                    );
+                    gsap.fromTo(contactCols[1],
+                        { y: 55 },
+                        {
+                            y: -25,
+                            ease: 'none',
+                            scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+                        }
+                    );
                 }
             });
         }
@@ -1004,6 +1312,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
+                // Inner Image Window Parallax during Horizontal Scroll
+                projectsContainer.querySelectorAll('.project-card img').forEach(img => {
+                    gsap.fromTo(img,
+                        { scale: 1.12, xPercent: -5 },
+                        {
+                            scale: 1.12,
+                            xPercent: 5,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: img.closest('.project-card'),
+                                containerAnimation: tween,
+                                start: 'left right',
+                                end: 'right left',
+                                scrub: true
+                            }
+                        }
+                    );
+                });
+
                 // Refresh once after all images load for accurate widths
                 let imagesLoaded = 0;
                 const totalImages = projectsContainer.querySelectorAll('img').length;
@@ -1032,7 +1359,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnDownload.addEventListener("click", () => {
             const duration = 2000;
             const animationEnd = Date.now() + duration;
-            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 99999 };
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 99999, colors: ['#FF8552', '#8CBDB1', '#B8F2E6', '#FFD5C2'] };
 
             function randomInRange(min, max) {
                 return Math.random() * (max - min) + min;
@@ -1050,16 +1377,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 15. AOS — SCROLL ANIMATIONS
+    // 15. GSAP TECH STACK STAGGER REVEAL (Replaces AOS)
     // =========================================
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 100,
-            disable: window.innerWidth < 768 ? 'mobile' : false
-        });
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo('.progress-item',
+            { opacity: 0, y: 18 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                stagger: 0.05,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '#tech-stack',
+                    start: 'top 82%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
     }
 
     // =========================================

@@ -20,11 +20,11 @@
             theme: {
                 extend: {
                     colors: {
-                        dark: '#0b1120',
-                        surface: '#111827',
-                        surface2: '#1f2937',
-                        primary: '#6366f1',
-                        accent: '#06b6d4',
+                        dark: '#173B3F',
+                        surface: '#1E4B50',
+                        surface2: '#285D63',
+                        primary: '#FF8552',
+                        accent: '#8CBDB1',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -37,38 +37,49 @@
     </script>
 
     <style>
-        :root { --primary: #6366f1; --accent: #06b6d4; }
-        body { background-color: #0b1120; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+        :root { --primary: #FF8552; --accent: #8CBDB1; }
+        body {
+            background-color: #173B3F;
+            background-image:
+                radial-gradient(ellipse 70% 50% at 15% 15%, rgba(255, 133, 82, 0.14) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 85% 80%, rgba(184, 242, 230, 0.12) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
 
         .glass {
-            background: rgba(17, 24, 39, 0.8);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.09);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 16px 40px rgba(0,0,0,0.45);
         }
         .glass-card {
-            background: rgba(30, 41, 59, 0.5);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(20, 30, 54, 0.56);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
         }
         .input-field {
             width: 100%;
             padding: 0.75rem 1rem;
-            background: #0d1526;
-            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(8, 13, 26, 0.75);
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 0.75rem;
             color: white;
             font-size: 0.875rem;
             outline: none;
             transition: border-color 0.2s;
         }
-        .input-field:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+        .input-field:focus { border-color: #FF8552; box-shadow: 0 0 0 3px rgba(255,133,82,0.15); }
         .input-field::placeholder { color: #475569; }
 
         .tab-btn.active {
-            background: rgba(99,102,241,0.15);
+            background: rgba(255,133,82,0.15);
             color: #fff;
-            border-left: 3px solid #6366f1;
+            border-left: 3px solid #FF8552;
         }
         .tab-btn:not(.active) { color: #94a3b8; }
         .tab-btn:not(.active):hover { background: rgba(255,255,255,0.04); color: #e2e8f0; }
@@ -84,14 +95,14 @@
         .toggle-wrap { position: relative; display: inline-block; width: 48px; height: 24px; cursor: pointer; }
         .toggle-wrap input { opacity: 0; width: 0; height: 0; }
         .toggle-track { position: absolute; inset: 0; background: #334155; border-radius: 9999px; transition: background 0.2s; }
-        .toggle-wrap input:checked + .toggle-track { background: #6366f1; }
+        .toggle-wrap input:checked + .toggle-track { background: #FF8552; }
         .toggle-thumb { position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: transform 0.2s; }
         .toggle-wrap input:checked ~ .toggle-thumb { transform: translateX(24px); }
 
         .custom-scrollbar::-webkit-scrollbar { width: 5px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15,23,42,0.5); }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 9999px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #FF8552; }
 
         /* Loading spinner */
         @keyframes spin { to { transform: rotate(360deg); } }
@@ -109,7 +120,7 @@
         }
     </script>
 </head>
-<body class="min-h-screen flex flex-col bg-dark selection:bg-indigo-600 selection:text-white">
+<body class="min-h-screen flex flex-col bg-dark selection:bg-orange-600 selection:text-white">
 
     <!-- ============================================
          LOADING SCREEN (saat menunggu Firebase auth)
@@ -140,10 +151,10 @@
     <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark/95 backdrop-blur-xl">
         <div id="login-box" class="w-full max-w-md glass p-8 rounded-3xl shadow-2xl text-center relative overflow-hidden">
             <!-- Glow decor -->
-            <div class="absolute -top-24 -left-24 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -top-24 -left-24 w-48 h-48 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-indigo-500/20">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-orange-500 to-rose-500 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-orange-500/20">
                 <i class="fas fa-shield-halved text-2xl text-white"></i>
             </div>
 
@@ -180,7 +191,7 @@
                     </div>
                 </div>
 
-                <button type="submit" id="login-btn" class="w-full py-3.5 bg-gradient-to-r from-indigo-500 to-indigo-700 hover:opacity-90 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition duration-200 flex items-center justify-center gap-2">
+                <button type="submit" id="login-btn" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-orange-700 hover:opacity-90 text-white font-semibold rounded-xl shadow-lg shadow-orange-500/25 transition duration-200 flex items-center justify-center gap-2">
                     <i class="fas fa-arrow-right-to-bracket"></i>
                     <span id="login-btn-text">Masuk ke Dashboard</span>
                 </button>
@@ -213,7 +224,7 @@
                 <div>
                     <h1 class="text-base font-bold font-heading text-white flex items-center gap-2">
                         1nkuss Control Hub
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-indigo-400 font-mono border border-primary/30">v2.1</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-orange-400 font-mono border border-primary/30">v2.1</span>
                     </h1>
                     <div class="flex items-center gap-2 text-xs">
                         <span id="cloud-status-badge" class="flex items-center gap-1.5 text-amber-400">
@@ -229,7 +240,7 @@
                     <i class="fas fa-external-link-alt text-xs"></i>
                     <span class="hidden sm:inline">Lihat Web</span>
                 </a>
-                <button onclick="saveAllChanges()" class="px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-primary to-indigo-600 hover:opacity-95 rounded-xl shadow-lg shadow-primary/30 transition flex items-center gap-2">
+                <button onclick="saveAllChanges()" class="px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-primary to-orange-600 hover:opacity-95 rounded-xl shadow-lg shadow-primary/30 transition flex items-center gap-2">
                     <i class="fas fa-floppy-disk"></i> Simpan Semua
                 </button>
                 <button onclick="handleLogout()" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-rose-400 bg-white/5 hover:bg-rose-500/10 border border-white/10 rounded-xl transition" title="Keluar">
@@ -249,7 +260,7 @@
                     <i class="fas fa-image w-5 text-center text-accent"></i><span>Foto & Media</span>
                 </button>
                 <button onclick="switchTab('tab-projects')" id="btn-tab-projects" class="tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left flex-shrink-0">
-                    <i class="fas fa-layer-group w-5 text-center text-indigo-400"></i><span>Kelola Proyek</span>
+                    <i class="fas fa-layer-group w-5 text-center text-orange-400"></i><span>Kelola Proyek</span>
                 </button>
                 <button onclick="switchTab('tab-certificates')" id="btn-tab-certificates" class="tab-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left flex-shrink-0">
                     <i class="fas fa-certificate w-5 text-center text-amber-400"></i><span>Kelola Sertifikat</span>
@@ -432,7 +443,7 @@
                                 <div>
                                     <label class="text-xs font-medium text-slate-300 mb-1.5 block">Upload Foto Baru</label>
                                     <input type="file" id="upload-profile-file" accept="image/*" onchange="handleProfileUpload(event)"
-                                           class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-500/20 file:text-indigo-300 hover:file:bg-indigo-500/30 cursor-pointer">
+                                           class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-500/20 file:text-orange-300 hover:file:bg-orange-500/30 cursor-pointer">
                                     <p class="text-[11px] text-slate-500 mt-1">JPG, PNG, atau WebP. Dikompres otomatis.</p>
                                 </div>
                                 <div class="pt-2 border-t border-white/5">
@@ -463,7 +474,7 @@
                                 <div>
                                     <label class="text-xs font-medium text-slate-300 mb-1.5 block">Upload Background Baru</label>
                                     <input type="file" id="upload-bg-file" accept="image/*" onchange="handleBackgroundUpload(event)"
-                                           class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-500/20 file:text-indigo-300 hover:file:bg-indigo-500/30 cursor-pointer">
+                                           class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-500/20 file:text-orange-300 hover:file:bg-orange-500/30 cursor-pointer">
                                 </div>
                                 <div class="pt-2 border-t border-white/5">
                                     <label class="text-xs font-medium text-slate-300 mb-1.5 block">Atau URL Background</label>
@@ -505,7 +516,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <a id="cv-preview-btn" href="../cv1nkus.pdf" target="_blank" class="px-4 py-2 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 flex-1 sm:flex-none">
+                                <a id="cv-preview-btn" href="../cv1nkus.pdf" target="_blank" class="px-4 py-2 bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-2 flex-1 sm:flex-none">
                                     <i class="fas fa-arrow-up-right-from-square"></i> Buka / Cek CV
                                 </a>
                                 <button type="button" onclick="resetCvPdf()" class="px-3.5 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 flex-1 sm:flex-none" title="Reset ke CV Bawaan">
@@ -526,7 +537,7 @@
                             </div>
                             <div>
                                 <label class="text-xs font-medium text-slate-300 mb-1.5 block">
-                                    <i class="fas fa-tag text-purple-400 mr-1"></i> Nama File Saat Diunduh
+                                    <i class="fas fa-tag text-amber-400 mr-1"></i> Nama File Saat Diunduh
                                 </label>
                                 <input type="text" id="cfg-cv-name" class="input-field" placeholder="cv1nkus.pdf">
                                 <p class="text-[11px] text-slate-500 mt-1">Nama file yang tertera saat pengunjung mendownload.</p>
@@ -536,7 +547,7 @@
                         <!-- Direct URL / External Link Option -->
                         <div class="pt-2 border-t border-white/5">
                             <label class="text-xs font-medium text-slate-300 mb-1.5 block">
-                                <i class="fas fa-link text-indigo-400 mr-1"></i> Atau Gunakan URL File / Link Eksternal (Google Drive / Cloudinary / Web)
+                                <i class="fas fa-link text-orange-400 mr-1"></i> Atau Gunakan URL File / Link Eksternal (Google Drive / Cloudinary / Web)
                             </label>
                             <div class="flex gap-2">
                                 <input type="text" id="cfg-cv-url" class="input-field flex-1" placeholder="cv1nkus.pdf atau https://...">
@@ -556,7 +567,7 @@
                             <h2 class="text-xl font-bold font-heading text-white">Kelola Proyek Portfolio</h2>
                             <p class="text-sm text-slate-400">Tambah proyek baru, ubah foto/narasi, dan perbarui link website agar pengunjung bisa langsung mengaksesnya.</p>
                         </div>
-                        <button type="button" onclick="openProjectModal()" class="px-5 py-2.5 bg-gradient-to-r from-primary to-indigo-600 hover:opacity-90 text-white font-semibold text-xs rounded-xl shadow-lg shadow-primary/20 transition flex items-center gap-2 self-start sm:self-auto">
+                        <button type="button" onclick="openProjectModal()" class="px-5 py-2.5 bg-gradient-to-r from-primary to-orange-600 hover:opacity-90 text-white font-semibold text-xs rounded-xl shadow-lg shadow-primary/20 transition flex items-center gap-2 self-start sm:self-auto">
                             <i class="fas fa-plus"></i> Tambah Proyek Baru
                         </button>
                     </div>
@@ -598,12 +609,12 @@
                             <i class="fas fa-swatchbook"></i> Palet Siap Pakai (Presets)
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            <button type="button" onclick="applyColorPreset('#6366f1','#06b6d4')" class="p-3.5 rounded-xl border border-white/10 hover:border-indigo-500 bg-white/5 text-left transition flex items-center gap-3 group">
-                                <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#6366f1] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#06b6d4] ring-2 ring-dark"></span></div>
+                            <button type="button" onclick="applyColorPreset('#FF8552','#8CBDB1')" class="p-3.5 rounded-xl border border-white/10 hover:border-orange-500 bg-white/5 text-left transition flex items-center gap-3 group">
+                                <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#FF8552] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#8CBDB1] ring-2 ring-dark"></span></div>
                                 <div><h4 class="text-xs font-bold text-white">Royal Indigo</h4><p class="text-[10px] text-slate-400">Default Tech</p></div>
                             </button>
-                            <button type="button" onclick="applyColorPreset('#10b981','#06b6d4')" class="p-3.5 rounded-xl border border-white/10 hover:border-emerald-500 bg-white/5 text-left transition flex items-center gap-3 group">
-                                <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#10b981] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#06b6d4] ring-2 ring-dark"></span></div>
+                            <button type="button" onclick="applyColorPreset('#10b981','#8CBDB1')" class="p-3.5 rounded-xl border border-white/10 hover:border-emerald-500 bg-white/5 text-left transition flex items-center gap-3 group">
+                                <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#10b981] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#8CBDB1] ring-2 ring-dark"></span></div>
                                 <div><h4 class="text-xs font-bold text-white">Emerald Energy</h4><p class="text-[10px] text-slate-400">Green Data</p></div>
                             </button>
                             <button type="button" onclick="applyColorPreset('#ec4899','#8b5cf6')" class="p-3.5 rounded-xl border border-white/10 hover:border-pink-500 bg-white/5 text-left transition flex items-center gap-3 group">
@@ -618,7 +629,7 @@
                                 <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#f59e0b] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#f43f5e] ring-2 ring-dark"></span></div>
                                 <div><h4 class="text-xs font-bold text-white">Sunset Glow</h4><p class="text-[10px] text-slate-400">Warm & Energetic</p></div>
                             </button>
-                            <button type="button" onclick="applyColorPreset('#9333ea','#c084fc')" class="p-3.5 rounded-xl border border-white/10 hover:border-purple-500 bg-white/5 text-left transition flex items-center gap-3 group">
+                            <button type="button" onclick="applyColorPreset('#9333ea','#c084fc')" class="p-3.5 rounded-xl border border-white/10 hover:border-amber-500 bg-white/5 text-left transition flex items-center gap-3 group">
                                 <div class="flex -space-x-1.5"><span class="w-6 h-6 rounded-full bg-[#9333ea] ring-2 ring-dark"></span><span class="w-6 h-6 rounded-full bg-[#c084fc] ring-2 ring-dark"></span></div>
                                 <div><h4 class="text-xs font-bold text-white">Deep Nebula</h4><p class="text-[10px] text-slate-400">Creative Modern</p></div>
                             </button>
@@ -642,7 +653,7 @@
                                 <label class="text-xs font-medium text-slate-300 mb-2 block">Warna Aksen (Accent)</label>
                                 <div class="flex items-center gap-3">
                                     <input type="color" id="cfg-color-accent" oninput="syncColorFromPicker('accent')" class="w-12 h-12 rounded-xl bg-transparent border-0 cursor-pointer">
-                                    <input type="text" id="cfg-color-accent-text" oninput="syncColorFromText('accent')" class="input-field flex-1 font-mono uppercase" placeholder="#06B6D4">
+                                    <input type="text" id="cfg-color-accent-text" oninput="syncColorFromText('accent')" class="input-field flex-1 font-mono uppercase" placeholder="#8CBDB1">
                                 </div>
                             </div>
                         </div>
@@ -650,9 +661,9 @@
                         <div class="pt-4 border-t border-white/5">
                             <label class="text-xs font-medium text-slate-400 mb-3 block">Pratinjau Elemen UI:</label>
                             <div class="p-5 rounded-2xl glass-card flex flex-wrap items-center gap-4">
-                                <button id="preview-btn-sample" class="px-5 py-2.5 rounded-xl font-bold text-sm text-white shadow-lg" style="background:linear-gradient(135deg,#6366f1,#4f46e5)">Tombol Primary</button>
-                                <span id="preview-badge-sample" class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(6,182,212,0.2);color:#06b6d4;border:1px solid rgba(6,182,212,0.3)">Tag Aksen</span>
-                                <span id="preview-text-sample" class="text-lg font-bold" style="background:linear-gradient(135deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Contoh Gradien</span>
+                                <button id="preview-btn-sample" class="px-5 py-2.5 rounded-xl font-bold text-sm text-white shadow-lg" style="background:linear-gradient(135deg,#FF8552,#4f46e5)">Tombol Primary</button>
+                                <span id="preview-badge-sample" class="px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(6,182,212,0.2);color:#8CBDB1;border:1px solid rgba(6,182,212,0.3)">Tag Aksen</span>
+                                <span id="preview-text-sample" class="text-lg font-bold" style="background:linear-gradient(135deg,#FF8552,#8CBDB1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Contoh Gradien</span>
                             </div>
                         </div>
                     </div>
@@ -688,7 +699,7 @@
                         </div>
                         <div class="py-4 flex items-center justify-between last:pb-0">
                             <div>
-                                <h4 class="text-sm font-semibold text-white flex items-center gap-2"><i class="fas fa-cube text-purple-400"></i> Efek 3D Tilt Foto Profil</h4>
+                                <h4 class="text-sm font-semibold text-white flex items-center gap-2"><i class="fas fa-cube text-amber-400"></i> Efek 3D Tilt Foto Profil</h4>
                                 <p class="text-xs text-slate-400 mt-0.5">Kartu foto miring mengikuti kursor mouse.</p>
                             </div>
                             <label class="toggle-wrap"><input type="checkbox" id="cfg-anim-tilt"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
@@ -709,13 +720,13 @@
                             <i class="fab fa-google"></i> Akun Admin (Firebase Auth)
                         </div>
                         <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/5">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-500 flex items-center justify-center font-bold text-white text-sm" id="user-avatar">?</div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-500 to-rose-500 flex items-center justify-center font-bold text-white text-sm" id="user-avatar">?</div>
                             <div>
                                 <p class="text-sm font-medium text-white" id="user-email-display">–</p>
                                 <p class="text-xs text-slate-400">Akun Firebase Authentication</p>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-500">Untuk ganti password atau tambah email lain, buka <a href="https://console.firebase.google.com" target="_blank" class="text-indigo-400 hover:underline">Firebase Console</a> → Authentication → Users.</p>
+                        <p class="text-xs text-slate-500">Untuk ganti password atau tambah email lain, buka <a href="https://console.firebase.google.com" target="_blank" class="text-orange-400 hover:underline">Firebase Console</a> → Authentication → Users.</p>
                     </div>
 
                     <!-- Backup -->
@@ -823,7 +834,7 @@
                             <div>
                                 <label class="text-[11px] text-slate-400 mb-1 block">Upload dari Laptop/HP (otomatis ke Cloudinary jika aktif):</label>
                                 <input type="file" id="proj-file-upload" accept="image/*" onchange="handleProjectImageUpload(event)"
-                                       class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-primary/20 file:text-indigo-300 hover:file:bg-primary/30 cursor-pointer">
+                                       class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-primary/20 file:text-orange-300 hover:file:bg-primary/30 cursor-pointer">
                             </div>
                             <div>
                                 <label class="text-[11px] text-slate-400 mb-1 block">Atau URL Gambar Eksternal / Lokal:</label>
@@ -835,7 +846,7 @@
 
                 <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
                     <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 text-xs text-slate-400 hover:text-white transition">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-primary to-indigo-600 hover:opacity-90 text-white font-semibold text-xs rounded-xl shadow-lg shadow-primary/20 transition flex items-center gap-2">
+                    <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-primary to-orange-600 hover:opacity-90 text-white font-semibold text-xs rounded-xl shadow-lg shadow-primary/20 transition flex items-center gap-2">
                         <i class="fas fa-check"></i> Simpan Proyek
                     </button>
                 </div>
