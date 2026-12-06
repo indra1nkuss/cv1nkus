@@ -421,6 +421,79 @@ document.addEventListener('DOMContentLoaded', () => {
         return str ? String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
     };
 
+    let orbitPaused = false;
+    let orbitInView = false;
+    let orbitAngle = 0;
+    let orbitRafId = null;
+
+    function startProjectOrbit() {
+        if (orbitRafId) cancelAnimationFrame(orbitRafId);
+        const stage = document.querySelector('.orbit-stage');
+        const hubTitle = document.getElementById('orbit-hub-title');
+        const hubSub = document.getElementById('orbit-hub-sub');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!stage) return;
+
+        const positionOrbitCards = () => {
+            const cards = Array.from(document.querySelectorAll('#project-grid .orbit-item'))
+                .filter(c => c.style.display !== 'none');
+
+            const w = stage.clientWidth || 800;
+            const h = stage.clientHeight || 540;
+            const rx = Math.min(w * 0.36, 385);
+            const ry = Math.min(h * 0.31, 165);
+
+            const count = cards.length || 1;
+            cards.forEach((card, idx) => {
+                const theta = orbitAngle + (idx * (Math.PI * 2)) / count;
+                const x = Math.cos(theta) * rx;
+                const y = Math.sin(theta) * ry;
+                const depth = (Math.sin(theta) + 1) / 2;
+                const scale = count === 1 ? 1.02 : (0.76 + depth * 0.32);
+                const opacity = count === 1 ? 1 : (0.62 + depth * 0.38);
+                const zIndex = Math.round(10 + depth * 30);
+
+                card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+                card.style.opacity = opacity.toFixed(2);
+                card.style.zIndex = zIndex;
+            });
+        };
+
+        // Render initial layout once immediately
+        positionOrbitCards();
+
+        const tick = () => {
+            if (orbitInView && !orbitPaused && !reduced) {
+                orbitAngle += 0.0042;
+                positionOrbitCards();
+            }
+            orbitRafId = requestAnimationFrame(tick);
+        };
+
+        const orbitObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                orbitInView = entry.isIntersecting;
+                if (orbitInView) positionOrbitCards();
+            });
+        }, { threshold: 0.05 });
+        orbitObserver.observe(stage);
+
+        document.querySelectorAll('#project-grid .orbit-item').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                orbitPaused = true;
+                if (hubTitle) hubTitle.textContent = card.dataset.title || 'Project';
+                if (hubSub) hubSub.textContent = card.dataset.tech || 'Klik untuk detail';
+            });
+            card.addEventListener('mouseleave', () => {
+                orbitPaused = false;
+                if (hubTitle) hubTitle.textContent = 'Pilih Proyek';
+                if (hubSub) hubSub.textContent = 'Klik kartu untuk melihat detail';
+            });
+        });
+
+        orbitRafId = requestAnimationFrame(tick);
+    }
+
     window.renderProjects = function(projects) {
         const grid = document.getElementById('project-grid');
         if (!grid) return;
@@ -428,14 +501,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const list = (projects && Array.isArray(projects) && projects.length > 0) ? projects : DEFAULT_PROJECTS;
 
         grid.innerHTML = list.map(p => {
-            const techBadges = (p.tech || '').split(',').map(t => t.trim()).filter(Boolean).map(t => {
-                return `<span class="text-[10px] font-bold uppercase tracking-widest bg-primary/10 text-primary px-3 py-1 rounded-full border border-primary/20">${escapeHtml(t)}</span>`;
-            }).join(' ');
-
             const safeLink = p.link || '#';
+            const catLabel = p.category === 'mobile' ? 'Mobile' : 'Web App';
 
             return `
-                <div class="project-card group cursor-pointer w-[85vw] md:w-[450px] flex-shrink-0 project-collage-item" 
+                <div class="project-card orbit-item group cursor-pointer w-[165px] sm:w-[215px] md:w-[250px] p-2.5 rounded-2xl" 
                      data-category="${p.category || 'web'}" 
                      data-title="${escapeHtml(p.title)}"
                      data-desc="${escapeHtml(p.desc)}"
@@ -443,38 +513,34 @@ document.addEventListener('DOMContentLoaded', () => {
                      data-image="${p.image}"
                      data-link="${escapeHtml(safeLink)}"
                      onclick="openModal(this)">
-                    <div class="p-3.5 pb-0">
-                        <div class="aspect-[16/10] overflow-hidden relative rounded-xl border border-[#173B3F]/10 shadow-sm">
-                            <img src="${p.image}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                            <div class="absolute inset-0 bg-[#173B3F]/30 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-400">
-                                <span class="bg-primary text-white px-5 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
-                                    <span>Lihat Detail</span> <i class="fas fa-arrow-right text-xs"></i>
-                                </span>
-                            </div>
+                    <div class="aspect-[16/10] overflow-hidden relative rounded-xl border border-[#173B3F]/10 shadow-sm">
+                        <img src="${p.image}" loading="lazy" decoding="async" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-2 left-2 text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#173B3F]/85 text-[#F6FCF8] backdrop-blur-sm">
+                            ${catLabel}
+                        </span>
+                        <div class="absolute inset-0 bg-[#173B3F]/35 backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="bg-primary text-white px-3.5 py-1.5 rounded-full font-bold text-[11px] shadow-md flex items-center gap-1.5">
+                                <span>Lihat Detail</span> <i class="fas fa-arrow-right text-[9px]"></i>
+                            </span>
                         </div>
                     </div>
-                    <div class="p-7 pt-5">
-                        <h3 class="text-2xl font-bold text-[#173B3F] mb-3 group-hover:text-primary transition">${escapeHtml(p.title)}</h3>
-                        <p class="text-[#3A5A5E] text-sm mb-6 leading-relaxed line-clamp-2">${escapeHtml(p.desc)}</p>
-                        <div class="flex gap-2 flex-wrap">
-                            ${techBadges}
-                        </div>
+                    <div class="pt-2.5 px-1 pb-0.5">
+                        <h3 class="text-xs sm:text-sm font-bold text-[#173B3F] line-clamp-1 group-hover:text-primary transition">${escapeHtml(p.title)}</h3>
+                        <p class="text-[10px] sm:text-[11px] text-[#3A5A5E] line-clamp-1 mt-0.5">${escapeHtml(p.tech)}</p>
                     </div>
                 </div>
             `;
         }).join('');
 
-        // Re-bind filter logic
         initProjectFiltering();
+        startProjectOrbit();
 
-        // Refresh GSAP ScrollTrigger
         if (typeof ScrollTrigger !== 'undefined') {
             setTimeout(() => {
                 ScrollTrigger.refresh();
             }, 100);
         }
     };
-
     // =========================================
     // 1.9. DEFAULT CERTIFICATES & DYNAMIC RENDERER
     // =========================================
@@ -589,13 +655,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        orbitPaused = true;
         if (window.lenis) window.lenis.stop();
     };
 
     window.closeModal = () => {
         const modal = document.getElementById('project-modal');
         if (modal) modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
+        orbitPaused = false;
         if (window.lenis) window.lenis.start();
     };
 
@@ -760,7 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let activeTiltCard = null;
         document.addEventListener('mousemove', (e) => {
-            const card = e.target.closest('.tilt-element, .project-card');
+            const card = e.target.closest('.tilt-element, .project-card:not(.orbit-item)');
             if (activeTiltCard && activeTiltCard !== card) {
                 gsap.to(activeTiltCard, { rotationX: 0, rotationY: 0, scale: 1, duration: 0.45, ease: 'power2.out' });
                 activeTiltCard = null;
@@ -1098,7 +1166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             parallaxMM.add('(min-width: 768px)', () => {
                 // Interactive Glass Sheen on Hover (pointer light reflection)
                 document.addEventListener('mousemove', (e) => {
-                    const card = e.target.closest('.glass-card, .project-card');
+                    const card = e.target.closest('.glass-card, .project-card:not(.orbit-item)');
                     if (!card) return;
                     const rect = card.getBoundingClientRect();
                     card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -1180,47 +1248,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // About Section Depth Parallax (Card + Floating Vision Badge)
-                const aboutSec = document.getElementById('about');
-                if (aboutSec) {
-                    gsap.fromTo('#tilt-card',
-                        { y: 75 },
+                // About Section Depth Parallax (Lanyard Stage)
+                const lanyardStage = document.getElementById('lanyard-stage');
+                if (lanyardStage) {
+                    gsap.fromTo(lanyardStage,
+                        { y: 40 },
                         {
-                            y: -75,
+                            y: -40,
                             ease: 'none',
                             scrollTrigger: {
                                 trigger: '#about',
                                 start: 'top bottom',
                                 end: 'bottom top',
                                 scrub: 1.1
-                            }
-                        }
-                    );
-
-                    gsap.fromTo('#vision-badge',
-                        { y: 45 },
-                        {
-                            y: -24,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: '#about',
-                                start: 'top bottom',
-                                end: 'bottom top',
-                                scrub: 0.9
-                            }
-                        }
-                    );
-
-                    gsap.fromTo('#profile-img',
-                        { scale: 1.1 },
-                        {
-                            scale: 1.0,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: '#about',
-                                start: 'top bottom',
-                                end: 'bottom top',
-                                scrub: 1.3
                             }
                         }
                     );
@@ -1325,72 +1365,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Horizontal Scroll Collage for Projects
-        let projectsContainer = document.querySelector(".projects-container");
-        let projectsWrapper = document.querySelector(".projects-wrapper");
-
-        if (projectsContainer && projectsWrapper) {
-            let mm = gsap.matchMedia();
-            mm.add("(min-width: 768px)", () => {
-                const getScrollAmount = () => projectsContainer.scrollWidth - window.innerWidth + (window.innerWidth * 0.1);
-
-                const tween = gsap.to(projectsContainer, {
-                    x: () => -getScrollAmount(),
-                    ease: "none",
-                    force3D: true
-                });
-                ScrollTrigger.create({
-                    trigger: projectsWrapper,
-                    start: "top top",
-                    end: () => `+=${getScrollAmount()}`,
-                    pin: true,
-                    animation: tween,
-                    scrub: 1,
-                    invalidateOnRefresh: true,
-                    anticipatePin: 1,
-                    onUpdate: (self) => {
-                        const fill = document.getElementById('project-scroll-fill');
-                        if (fill) fill.style.width = (self.progress * 100) + '%';
-                    }
-                });
-
-                // Inner Image Window Parallax during Horizontal Scroll
-                projectsContainer.querySelectorAll('.project-card img').forEach(img => {
-                    gsap.fromTo(img,
-                        { scale: 1.12, xPercent: -5 },
-                        {
-                            scale: 1.12,
-                            xPercent: 5,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: img.closest('.project-card'),
-                                containerAnimation: tween,
-                                start: 'left right',
-                                end: 'right left',
-                                scrub: true
-                            }
-                        }
-                    );
-                });
-
-                // Refresh once after all images load for accurate widths
-                let imagesLoaded = 0;
-                const totalImages = projectsContainer.querySelectorAll('img').length;
-                if (totalImages > 0) {
-                    projectsContainer.querySelectorAll('img').forEach(img => {
-                        if (img.complete) {
-                            imagesLoaded++;
-                            if (imagesLoaded === totalImages) ScrollTrigger.refresh();
-                        } else {
-                            img.addEventListener('load', () => {
-                                imagesLoaded++;
-                                if (imagesLoaded === totalImages) ScrollTrigger.refresh();
-                            }, { once: true });
-                        }
-                    });
-                }
-            });
-        }
+        // OrbitImages project showcase handles its own motion loop
     }       // end if(gsap)
 
     // =========================================
@@ -1526,6 +1501,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
         progressBars.forEach(bar => barObserver.observe(bar));
     }
-
 
 });
