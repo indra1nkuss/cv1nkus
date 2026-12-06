@@ -74,7 +74,7 @@ html, body {
   margin: 0;
   padding: 0;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--base);
   color: var(--text-secondary);
   font-family: var(--font-sans);
@@ -154,13 +154,33 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 50%;
   filter: blur(65px);
   opacity: 0.65;
-  will-change: transform;
+  will-change: transform, opacity;
+  animation: orbBreath 9s ease-in-out infinite alternate;
 }
-.bokeh-bg .orb-1 { width: 380px; height: 380px; background: rgba(140, 189, 177, 0.55); top: 6%; left: 6%; }
-.bokeh-bg .orb-2 { width: 340px; height: 340px; background: rgba(255, 133, 82, 0.26); top: 18%; right: 8%; }
-.bokeh-bg .orb-3 { width: 320px; height: 320px; background: rgba(255, 213, 194, 0.68); bottom: 18%; left: 28%; }
-.bokeh-bg .orb-4 { width: 260px; height: 260px; background: rgba(255, 133, 82, 0.24); bottom: 10%; right: 14%; }
-.bokeh-bg .orb-5 { width: 280px; height: 280px; background: rgba(184, 242, 230, 0.72); top: 52%; left: 4%; }
+.bokeh-bg .orb-1 { width: 380px; height: 380px; background: rgba(140, 189, 177, 0.55); top: 6%; left: 6%; animation-delay: 0s; }
+.bokeh-bg .orb-2 { width: 340px; height: 340px; background: rgba(255, 133, 82, 0.26); top: 18%; right: 8%; animation-delay: -3s; }
+.bokeh-bg .orb-3 { width: 320px; height: 320px; background: rgba(255, 213, 194, 0.68); bottom: 18%; left: 28%; animation-delay: -6s; }
+.bokeh-bg .orb-4 { width: 260px; height: 260px; background: rgba(255, 133, 82, 0.24); bottom: 10%; right: 14%; animation-delay: -2s; }
+.bokeh-bg .orb-5 { width: 280px; height: 280px; background: rgba(184, 242, 230, 0.72); top: 52%; left: 4%; animation-delay: -5s; }
+
+@keyframes orbBreath {
+  0%   { opacity: 0.45; }
+  100% { opacity: 0.75; }
+}
+
+@media (max-width: 767px) {
+  .bokeh-bg .orb {
+    filter: blur(42px);
+  }
+  .bokeh-bg .orb-4,
+  .bokeh-bg .orb-5 {
+    display: none;
+  }
+  .projects-wrapper {
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 
 /* Subtle Technical Grid Pattern */
 .mesh-bg {

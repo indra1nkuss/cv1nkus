@@ -707,7 +707,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lenis) {
+                window.lenis.scrollTo(0, { duration: 1.1 });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         });
     }
 
@@ -721,6 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.addEventListener('click', () => {
             mobileNav.classList.remove('-translate-y-full', 'opacity-0');
             document.body.style.overflow = 'hidden';
+            if (window.lenis) window.lenis.stop();
             // Stagger animate nav items
             const navItems = mobileNav.querySelectorAll('nav a.mobile-link');
             navItems.forEach((item, i) => {
@@ -736,13 +741,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         menuClose.addEventListener('click', () => {
             mobileNav.classList.add('-translate-y-full', 'opacity-0');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
+            if (window.lenis) window.lenis.start();
         });
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileNav.classList.add('-translate-y-full', 'opacity-0');
-                document.body.style.overflow = 'auto';
+                document.body.style.overflow = '';
+                if (window.lenis) window.lenis.start();
             });
         });
     }
