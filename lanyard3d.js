@@ -354,7 +354,7 @@ function initLanyard3D() {
 
     // 5. Lanyard Strap Texture & Dynamic Smooth Ribbon
     const texLoader = new THREE.TextureLoader();
-    const strapTexture = texLoader.load('public/assets/lanyard/lanyard.png', (t) => {
+    const strapTexture = texLoader.load('images/lanyard/lanyard.png', (t) => {
         t.wrapS = THREE.RepeatWrapping;
         t.wrapT = THREE.RepeatWrapping;
         t.colorSpace = THREE.SRGBColorSpace;
