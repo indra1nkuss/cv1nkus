@@ -1050,21 +1050,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof gsap !== 'undefined') {
         const introTl = gsap.timeline();
         introTl.from("body", { opacity: 0, duration: 0.3 })
-               .from(".mesh-bg", { scale: 0.95, opacity: 0, duration: 0.8, ease: "power3.out" })
-               .from("#logo-glow", { scale: 0, opacity: 0, duration: 1, ease: "power2.out" }, "-=0.3")
-               .from("#logo-svg .st-a, #logo-svg .st-b", { scaleY: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.7, stagger: 0.1, ease: "power3.out" }, "-=0.6")
-               .from("#logo-svg .p-tl, #logo-svg .p-br", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.4")
-               .from("#logo-svg .p-tr, #logo-svg .p-bl", { scale: 0, opacity: 0, transformOrigin: "center", duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.4")
-               .from("#logo-wordmark", { x: -25, opacity: 0, duration: 0.75, ease: "power3.out" }, "-=0.4")
-               .from("#hero-visual .hero-brand > *:not(#gsap-logo)", { y: 25, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.3")
+               .from("#hero-visual .hero-brand > *:not(#logo-model-stage)", { y: 25, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" }, "-=0.1")
                .from("#home .hero-heading", { y: 30, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.5")
                .from("#home p", { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, "-=0.4")
                .from("#home .social-link", { y: 20, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }, "-=0.3")
                .from("#home .btn-primary, #home .btn-download", { y: 20, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }, "-=0.2");
 
-        // Subtle idle floating on the geometric mark & abstract hero prisms
-        gsap.to("#logo-svg", { y: -5, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        gsap.to("#logo-glow", { scale: 1.06, opacity: 0.65, duration: 3.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        // Subtle idle floating on abstract hero prisms
+        if (document.getElementById('logo-svg')) {
+            gsap.to("#logo-svg", { y: -5, duration: 3.0, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        }
         gsap.to(".hero-orb-1", { y: -12, rotation: 22, duration: 4.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
         gsap.to(".hero-orb-2", { y: 10, rotation: -12, duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
         gsap.to(".hero-orb-3", { y: -8, rotation: 18, duration: 4.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
@@ -1226,7 +1221,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Hero Interactive Mouse Parallax & 3D Tilt
                     const homeSection = document.getElementById('home');
                     const brandEl = document.getElementById('hero-brand-container');
-                    if (homeSection && brandEl) {
+                    if (homeSection && brandEl && !document.getElementById('logo-3d-canvas')) {
                         const xBrand = gsap.quickTo(brandEl, 'x', { duration: 0.55, ease: 'power2.out' });
                         const rotYBrand = gsap.quickTo(brandEl, 'rotationY', { duration: 0.55, ease: 'power2.out' });
                         gsap.set(brandEl, { transformPerspective: 1000 });

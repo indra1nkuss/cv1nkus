@@ -409,18 +409,11 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  padding: 2.5rem 3rem;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  outline: 1px solid var(--glass-hairline);
-  border-radius: var(--radius-xl);
-  transform-style: preserve-3d;
-  box-shadow:
-    var(--shadow-lg),
-    0 8px 24px rgba(184, 242, 230, 0.25),
-    var(--glass-reflection);
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .hero-brand-divider {
@@ -878,4 +871,64 @@ body.dark-mint .orbit-item {
 }
 body.dark-mint .orbit-rings-svg ellipse:first-child {
   stroke: rgba(184, 242, 230, 0.18);
+}
+
+/* --- 16. SPATIAL GLASS FOOTER --- */
+.footer-surface {
+  background: linear-gradient(180deg, rgba(246, 252, 248, 0.55) 0%, rgba(217, 247, 239, 0.72) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.footer-brand-name,
+.footer-heading {
+  color: #173B3F;
+}
+.footer-muted {
+  color: #3A5A5E;
+}
+.footer-link {
+  color: #3A5A5E;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-link:hover {
+  color: var(--primary);
+  transform: translateX(3px);
+}
+.footer-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 59, 63, 0.10);
+  box-shadow: 0 6px 18px rgba(23, 59, 63, 0.04);
+}
+.footer-social-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(23, 59, 63, 0.12);
+  color: #3A5A5E;
+}
+.footer-pill {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(23, 59, 63, 0.10);
+  color: #173B3F;
+}
+
+body.dark-mint .footer-surface {
+  background: linear-gradient(180deg, rgba(11, 30, 33, 0.65) 0%, rgba(16, 42, 46, 0.85) 100%);
+  border-top-color: rgba(184, 242, 230, 0.14) !important;
+}
+body.dark-mint .footer-brand-name,
+body.dark-mint .footer-heading {
+  color: #F6FCF8;
+}
+body.dark-mint .footer-muted,
+body.dark-mint .footer-link {
+  color: #9BC5BD;
+}
+body.dark-mint .footer-link:hover {
+  color: var(--primary);
+}
+body.dark-mint .footer-card,
+body.dark-mint .footer-social-btn,
+body.dark-mint .footer-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(184, 242, 230, 0.16);
+  color: #D9F7EF;
 }
